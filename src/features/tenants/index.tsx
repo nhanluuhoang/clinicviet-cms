@@ -55,7 +55,7 @@ export function Tenants() {
             },
             note: t('messages.notes'),
             servicePlan: t('messages.plan'),
-            storageLimitGb: t('messages.capacity'),
+            storageUsedBytes: t('messages.storageUsed'),
             subscriptionEndsAt: t('messages.expiryDate'),
             subscriptionStatus: t('messages.usageStatus'),
             users: t('messages.account'),

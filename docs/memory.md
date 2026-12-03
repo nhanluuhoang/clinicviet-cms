@@ -45,7 +45,7 @@
 - PrescriptionDialog dùng chung ba tab EXAMINATION/PHARMACY/VACCINATION; mỗi tab giữ form và chi phí riêng, chỉ gửi tab mở. Nhớ tab gần nhất theo user trong localStorage, không lưu dữ liệu bệnh nhân. Sửa phiếu mở đúng loại đã lưu và khóa hai tab khác; PATCH theo history.id, refresh medical histories. Hồ sơ không có prescription chỉ sửa thông tin hồ sơ, ẩn thuốc và chi phí. Phí khám chỉ áp dụng EXAMINATION.
 - Vaccination API dùng trường phẳng; `getVaccinationFields` đổi ngày DB sang `YYYY-MM-DD`. Form hiện dấu hiệu sinh tồn, mũi/liều/đường/vị trí/người tiêm và các ngày; người tiêm từ `/users/staff-options`, mặc định user hiện tại, ngày tiêm mặc định hôm nay local, sửa phiếu giữ dữ liệu cũ.
 - Landing config và posts dùng API thật. Ảnh bài viết có thumbnail public, ảnh bệnh nhân cần kiểm soát truy cập. Template đơn thuốc chỉ tải thuốc và tùy chọn hướng dẫn khi mở dialog; landing config chỉ tải bài viết công khai khi mở bộ chọn và vẫn giữ `featuredPostIds` khi đóng. Lập phiếu và template dùng `MedicineInstructionInput`: nhập tự do tối đa 255 ký tự, gợi ý theo buổi dùng, xem trước câu hiển thị; không báo lỗi riêng khi để trống.
-- Settings/tenant hiển thị hạn mức lưu trữ chỉ đọc và thanh dung lượng ảnh/PDF/video từ `storage` trong `/tenants/me`; `/system/tenants` cho Super Admin sửa hạn mức GB và ghi chú nội bộ của phòng khám.
+- Settings/tenant hiển thị dung lượng đã dùng theo ảnh/PDF/video từ `storage` trong `/tenants/me`. `/system/tenants` cho Super Admin sửa ghi chú nội bộ và xem dung lượng đã dùng của phòng khám.
 
 ## Convention
 
