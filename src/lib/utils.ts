@@ -182,3 +182,9 @@ export function isVideoMedia(file: Pick<UploadedVideo, 'mimeType'>): boolean {
     file.mimeType === 'application/vnd.apple.mpegurl'
   )
 }
+
+export function formatBytes(bytes: number) {
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`
+  if (bytes < 1024 ** 3) return `${(bytes / 1024 ** 2).toFixed(1)} MB`
+  return `${(bytes / 1024 ** 3).toFixed(2)} GB`
+}
