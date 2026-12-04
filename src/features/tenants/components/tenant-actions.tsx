@@ -63,7 +63,6 @@ export function TenantActions({ tenant }: { tenant: Tenant }) {
     address: tenant.address,
     note: tenant.note,
     servicePlan: tenant.servicePlan,
-    storageLimitGb: tenant.storageLimitGb,
     isActive: tenant.isActive,
   })
   const refresh = () =>
@@ -131,7 +130,6 @@ export function TenantActions({ tenant }: { tenant: Tenant }) {
                 address: tenant.address,
                 note: tenant.note,
                 servicePlan: tenant.servicePlan,
-                storageLimitGb: tenant.storageLimitGb,
                 isActive: tenant.isActive,
               })
               setEditOpen(true)
@@ -182,25 +180,6 @@ export function TenantActions({ tenant }: { tenant: Tenant }) {
                     />
                   </div>
                 ))}
-              <div className='space-y-2 sm:col-span-2'>
-                <Label required htmlFor={`tenant-storage-${tenant.id}`}>
-                  {t('messages.storageLimitGb')}
-                </Label>
-                <Input
-                  id={`tenant-storage-${tenant.id}`}
-                  type='number'
-                  min={1}
-                  max={100000}
-                  step={1}
-                  value={values.storageLimitGb}
-                  onChange={(event) =>
-                    setValues({
-                      ...values,
-                      storageLimitGb: Number(event.target.value),
-                    })
-                  }
-                />
-              </div>
               <div className='space-y-2 sm:col-span-2'>
                 <Label htmlFor={`tenant-note-${tenant.id}`}>
                   {t('messages.internalNotes')}
@@ -272,13 +251,7 @@ export function TenantActions({ tenant }: { tenant: Tenant }) {
             </Button>
             <Button
               onClick={() => update.mutate()}
-              disabled={
-                update.isPending ||
-                !endsOn ||
-                !Number.isInteger(values.storageLimitGb) ||
-                values.storageLimitGb < 1 ||
-                values.storageLimitGb > 100000
-              }
+              disabled={update.isPending || !endsOn}
             >
               {t('messages.saveChanges')}
             </Button>

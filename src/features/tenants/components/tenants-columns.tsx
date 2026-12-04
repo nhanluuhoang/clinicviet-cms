@@ -2,6 +2,7 @@ import { type ColumnDef } from '@tanstack/react-table'
 import { SERVICE_PLAN_LABELS } from '@/config/service-plans'
 import { SUBSCRIPTION_STATUS_LABELS } from '@/config/subscription-statuses'
 import i18n, { getLocale } from '@/i18n'
+import { formatBytes } from '@/lib/utils'
 import { type Tenant } from '../api'
 import { TenantActions } from './tenant-actions'
 
@@ -40,11 +41,15 @@ export const columns: ColumnDef<Tenant>[] = [
     filterFn: (row, id, value: string[]) => value.includes(row.getValue(id)),
   },
   {
-    accessorKey: 'storageLimitGb',
+    accessorKey: 'storageUsedBytes',
     get header() {
-      return i18n.t('messages.capacity')
+      return i18n.t('messages.storageUsed')
     },
-    cell: ({ row }) => `${row.original.storageLimitGb} GB`,
+    cell: ({ getValue }) => {
+      const value = getValue<number | undefined>()
+      return typeof value === 'number' ? formatBytes(value) : '—'
+    },
+    enableSorting: false,
   },
   {
     accessorKey: 'subscriptionStatus',

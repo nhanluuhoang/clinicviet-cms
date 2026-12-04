@@ -9,8 +9,8 @@ export type Tenant = {
   subdomain: string | null
   address: string
   note: string
+  storageUsedBytes: number
   servicePlan: ServicePlan
-  storageLimitGb: number
   isActive: boolean
   lastActiveAt: string | null
   subscriptionStatus: 'ACTIVE' | 'EXPIRED' | 'SUSPENDED'
@@ -42,7 +42,6 @@ export type TenantUpdate = Pick<
   | 'address'
   | 'note'
   | 'servicePlan'
-  | 'storageLimitGb'
   | 'isActive'
 > &
   Partial<Pick<Tenant, 'subscriptionStatus'>> & {
