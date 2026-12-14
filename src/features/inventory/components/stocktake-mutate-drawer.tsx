@@ -46,7 +46,7 @@ function MedicinePicker({
   selected,
   onChange,
 }: {
-  selected: Medicine | null
+  selected: Pick<Medicine, 'id' | 'name' | 'strength'> | null
   onChange: (medicine: Medicine) => void
 }) {
   const { t } = useTranslation()
@@ -153,20 +153,29 @@ function MedicinePicker({
   )
 }
 
+type StocktakeDraft = {
+  date: string
+  medicine: Pick<Medicine, 'id' | 'name' | 'strength'>
+  counts: { batchId: string; countedQty: number }[]
+}
+
 export function StockTakeMutateDrawer({
   open,
+  draft,
   onOpenChange,
 }: {
   open: boolean
+  draft?: StocktakeDraft
   onOpenChange: (open: boolean) => void
 }) {
   const { t } = useTranslation()
 
   const queryClient = useQueryClient()
   const [medicineId, setMedicineId] = useState('')
-  const [selectedMedicine, setSelectedMedicine] = useState<Medicine | null>(
-    null
-  )
+  const [selectedMedicine, setSelectedMedicine] = useState<Pick<
+    Medicine,
+    'id' | 'name' | 'strength'
+  > | null>(null)
   const [countedAt, setCountedAt] = useState(toDateInput(new Date()))
   const [note, setNote] = useState('')
   const [counts, setCounts] = useState<Record<string, number>>({})
@@ -188,17 +197,23 @@ export function StockTakeMutateDrawer({
 
   useEffect(() => {
     if (open) {
-      setMedicineId('')
-      setSelectedMedicine(null)
-      setCountedAt(toDateInput(new Date()))
+      setMedicineId(draft?.medicine.id ?? '')
+      setSelectedMedicine(draft?.medicine ?? null)
+      setCountedAt(draft?.date ?? toDateInput(new Date()))
       setNote('')
       setCounts({})
     }
-  }, [open])
+  }, [open, draft])
 
   useEffect(() => {
-    setCounts({})
-  }, [medicineId])
+    setCounts(
+      draft?.medicine.id === medicineId
+        ? Object.fromEntries(
+            draft.counts.map(({ batchId, countedQty }) => [batchId, countedQty])
+          )
+        : {}
+    )
+  }, [medicineId, open, draft])
 
   const changedLines = batches
     .filter(

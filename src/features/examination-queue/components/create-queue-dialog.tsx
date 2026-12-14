@@ -40,16 +40,18 @@ export function CreateQueueDialog({
   onOpenChange,
   queueDate,
   onCreated,
+  initialPriority = 0,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
   queueDate: string
   onCreated: () => void
+  initialPriority?: number
 }) {
   const { t } = useTranslation()
 
   const [patientId, setPatientId] = useState('')
-  const [priority, setPriority] = useState(0)
+  const [priority, setPriority] = useState(initialPriority)
   const [reason, setReason] = useState('')
   const [note, setNote] = useState('')
   const [comboboxOpen, setComboboxOpen] = useState(false)
