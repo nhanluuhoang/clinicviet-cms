@@ -41,7 +41,6 @@ import { Route as AuthenticatedPrescriptionTemplatesIndexRouteImport } from './r
 import { Route as AuthenticatedRemindersIndexRouteImport } from './routes/_authenticated/reminders/index'
 import { Route as AuthenticatedSettingsIndexRouteImport } from './routes/_authenticated/settings/index'
 import { Route as AuthenticatedSettingsAiRouteImport } from './routes/_authenticated/settings/ai'
-import { Route as AuthenticatedSettingsAiDraftRouteImport } from './routes/_authenticated/settings/ai-draft'
 import { Route as AuthenticatedSettingsChangePasswordRouteImport } from './routes/_authenticated/settings/change-password'
 import { Route as AuthenticatedSettingsTenantRouteImport } from './routes/_authenticated/settings/tenant'
 import { Route as AuthenticatedSystemClinicStatisticsRouteImport } from './routes/_authenticated/system/clinic-statistics'
@@ -233,12 +232,6 @@ const AuthenticatedSettingsAiRoute = AuthenticatedSettingsAiRouteImport.update({
   path: '/ai',
   getParentRoute: () => AuthenticatedSettingsRouteRoute,
 } as any)
-const AuthenticatedSettingsAiDraftRoute =
-  AuthenticatedSettingsAiDraftRouteImport.update({
-    id: '/ai-draft',
-    path: '/ai-draft',
-    getParentRoute: () => AuthenticatedSettingsRouteRoute,
-  } as any)
 const AuthenticatedSettingsChangePasswordRoute =
   AuthenticatedSettingsChangePasswordRouteImport.update({
     id: '/change-password',
@@ -320,7 +313,6 @@ export interface FileRoutesByFullPath {
   '/support-requests': typeof AuthenticatedSupportRequestsRoute
   '/errors/$error': typeof AuthenticatedErrorsErrorRoute
   '/settings/ai': typeof AuthenticatedSettingsAiRoute
-  '/settings/ai-draft': typeof AuthenticatedSettingsAiDraftRoute
   '/settings/change-password': typeof AuthenticatedSettingsChangePasswordRoute
   '/settings/tenant': typeof AuthenticatedSettingsTenantRoute
   '/system/clinic-statistics': typeof AuthenticatedSystemClinicStatisticsRoute
@@ -364,7 +356,6 @@ export interface FileRoutesByTo {
   '/': typeof AuthenticatedIndexRoute
   '/errors/$error': typeof AuthenticatedErrorsErrorRoute
   '/settings/ai': typeof AuthenticatedSettingsAiRoute
-  '/settings/ai-draft': typeof AuthenticatedSettingsAiDraftRoute
   '/settings/change-password': typeof AuthenticatedSettingsChangePasswordRoute
   '/settings/tenant': typeof AuthenticatedSettingsTenantRoute
   '/system/clinic-statistics': typeof AuthenticatedSystemClinicStatisticsRoute
@@ -411,7 +402,6 @@ export interface FileRoutesById {
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/errors/$error': typeof AuthenticatedErrorsErrorRoute
   '/_authenticated/settings/ai': typeof AuthenticatedSettingsAiRoute
-  '/_authenticated/settings/ai-draft': typeof AuthenticatedSettingsAiDraftRoute
   '/_authenticated/settings/change-password': typeof AuthenticatedSettingsChangePasswordRoute
   '/_authenticated/settings/tenant': typeof AuthenticatedSettingsTenantRoute
   '/_authenticated/system/clinic-statistics': typeof AuthenticatedSystemClinicStatisticsRoute
@@ -458,7 +448,6 @@ export interface FileRouteTypes {
     | '/support-requests'
     | '/errors/$error'
     | '/settings/ai'
-    | '/settings/ai-draft'
     | '/settings/change-password'
     | '/settings/tenant'
     | '/system/clinic-statistics'
@@ -502,7 +491,6 @@ export interface FileRouteTypes {
     | '/'
     | '/errors/$error'
     | '/settings/ai'
-    | '/settings/ai-draft'
     | '/settings/change-password'
     | '/settings/tenant'
     | '/system/clinic-statistics'
@@ -548,7 +536,6 @@ export interface FileRouteTypes {
     | '/_authenticated/'
     | '/_authenticated/errors/$error'
     | '/_authenticated/settings/ai'
-    | '/_authenticated/settings/ai-draft'
     | '/_authenticated/settings/change-password'
     | '/_authenticated/settings/tenant'
     | '/_authenticated/system/clinic-statistics'
@@ -818,13 +805,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsAiRouteImport
       parentRoute: typeof AuthenticatedSettingsRouteRoute
     }
-    '/_authenticated/settings/ai-draft': {
-      id: '/_authenticated/settings/ai-draft'
-      path: '/ai-draft'
-      fullPath: '/settings/ai-draft'
-      preLoaderRoute: typeof AuthenticatedSettingsAiDraftRouteImport
-      parentRoute: typeof AuthenticatedSettingsRouteRoute
-    }
     '/_authenticated/settings/change-password': {
       id: '/_authenticated/settings/change-password'
       path: '/change-password'
@@ -907,7 +887,6 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedSettingsRouteRouteChildren {
   AuthenticatedSettingsAiRoute: typeof AuthenticatedSettingsAiRoute
-  AuthenticatedSettingsAiDraftRoute: typeof AuthenticatedSettingsAiDraftRoute
   AuthenticatedSettingsChangePasswordRoute: typeof AuthenticatedSettingsChangePasswordRoute
   AuthenticatedSettingsTenantRoute: typeof AuthenticatedSettingsTenantRoute
   AuthenticatedSettingsIndexRoute: typeof AuthenticatedSettingsIndexRoute
@@ -916,7 +895,6 @@ interface AuthenticatedSettingsRouteRouteChildren {
 const AuthenticatedSettingsRouteRouteChildren: AuthenticatedSettingsRouteRouteChildren =
   {
     AuthenticatedSettingsAiRoute: AuthenticatedSettingsAiRoute,
-    AuthenticatedSettingsAiDraftRoute: AuthenticatedSettingsAiDraftRoute,
     AuthenticatedSettingsChangePasswordRoute:
       AuthenticatedSettingsChangePasswordRoute,
     AuthenticatedSettingsTenantRoute: AuthenticatedSettingsTenantRoute,
