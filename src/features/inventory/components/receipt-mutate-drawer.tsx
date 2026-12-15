@@ -106,9 +106,39 @@ const defaults = (): ReceiptForm => ({
   lines: [{ ...emptyLine }],
 })
 
+type ReceiptDraft = {
+  date: string
+  supplierName: string
+  lines: (Pick<
+    ReceiptForm['lines'][number],
+    'medicineId' | 'batchNo' | 'expiryDate' | 'qty' | 'unitCost'
+  > & { medicineLabel: string })[]
+}
+
+function receiptDefaults(draft?: ReceiptDraft): ReceiptForm {
+  if (!draft) return defaults()
+  return {
+    ...defaults(),
+    receivedAt: draft.date,
+    supplierName: draft.supplierName,
+    lines: draft.lines.map(
+      ({ medicineId, batchNo, expiryDate, qty, unitCost }) => ({
+        ...emptyLine,
+        medicineId,
+        batchNo,
+        expiryDate,
+        qty,
+        unitCost,
+      })
+    ),
+  }
+}
+
 function MedicinePicker({
   onChange,
+  draftLabel,
 }: {
+  draftLabel?: string
   onChange: (medicineId: string) => void
 }) {
   const { t } = useTranslation()
@@ -151,7 +181,7 @@ function MedicinePicker({
                 ? `${selected.name} · ${selected.strength}`
                 : isLoading
                   ? t('messages.loadingMedicines')
-                  : t('messages.findAndSelectAMedicine')}
+                  : draftLabel || t('messages.findAndSelectAMedicine')}
             </span>
             <ChevronsUpDown className='ms-2 size-4 shrink-0 opacity-50' />
           </Button>
@@ -248,9 +278,11 @@ function MedicinePicker({
 
 export function ReceiptMutateDrawer({
   open,
+  draft,
   onOpenChange,
 }: {
   open: boolean
+  draft?: ReceiptDraft
   onOpenChange: (open: boolean) => void
 }) {
   const { t } = useTranslation()
@@ -259,7 +291,7 @@ export function ReceiptMutateDrawer({
 
   const form = useForm<ReceiptForm>({
     resolver: zodResolver(formSchema),
-    defaultValues: defaults(),
+    defaultValues: receiptDefaults(draft),
   })
 
   const { fields, append, remove } = useFieldArray({
@@ -268,8 +300,8 @@ export function ReceiptMutateDrawer({
   })
 
   useEffect(() => {
-    if (open) form.reset(defaults())
-  }, [open, form])
+    if (open) form.reset(receiptDefaults(draft))
+  }, [open, form, draft])
 
   const lines = form.watch('lines')
   const totalAmount = lines.reduce(
@@ -428,7 +460,14 @@ export function ReceiptMutateDrawer({
                               <FormLabel required className='text-xs'>
                                 {t('messages.medicine')}
                               </FormLabel>
-                              <MedicinePicker onChange={field.onChange} />
+                              <MedicinePicker
+                                onChange={field.onChange}
+                                draftLabel={
+                                  draft?.lines.find(
+                                    (line) => line.medicineId === field.value
+                                  )?.medicineLabel
+                                }
+                              />
                               <FormMessage />
                             </FormItem>
                           )}

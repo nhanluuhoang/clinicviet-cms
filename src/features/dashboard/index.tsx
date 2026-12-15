@@ -4,6 +4,6 @@ export function Dashboard() {
   return <StatisticsPage period='day' />
 }
 
-export function MonthlyDashboard() {
-  return <StatisticsPage period='month' />
+export function MonthlyDashboard({ initialMonth }: { initialMonth?: string }) {
+  return <StatisticsPage period='month' initialPeriod={initialMonth} />
 }

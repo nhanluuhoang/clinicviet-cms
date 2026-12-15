@@ -8,6 +8,8 @@
 
 ## Architecture
 
+- `/settings/ai` shows MCP connection status and consent for clinic staff. The AI conversation takes place in the connected AI client. The CMS uses its authenticated session to authorize and revoke connections. `/settings/ai-draft` opens authorized review payloads in the existing queue, inventory and post forms.
+
 - Super-admin `/system/clinic-statistics` uses server pagination/search/sorting via `/statistics/clinics/monthly`, with URL-backed month/page/pageSize/filter/sort; month defaults to UTC+7. API total counts matching clinics; totalExaminations supplies the summary across all matching clinics, independent of the current page. The four metrics retain zero values: completed visits by completedAt and invoice revenue/medicine sales/saved medicine cost by issuedAt.
 
 - Tenant, system-user, trial-request, medicine, stock/batch/document and template tables load only the current API page, including server filters/sort/count. All table instances disable multi-sort; useTableUrlState uses one sort field, defaults to createdAt desc, and resets to page 1 on sort changes. Inventory totals come from /medicines/stock/statistics; batch breakdowns and medicine/template/history pickers load more on demand. Excel exports collect all filtered pages only on click. Stocktakes collect batches only for the explicitly selected medicine; template application fetches only its medicine IDs. Tenant dropdowns use lightweight /tenants/options.
