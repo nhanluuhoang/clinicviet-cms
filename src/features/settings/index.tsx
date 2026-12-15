@@ -1,7 +1,8 @@
 import { Outlet } from '@tanstack/react-router'
 import i18n from '@/i18n'
-import { Building2, LockKeyhole, UserCog } from 'lucide-react'
+import { Building2, LockKeyhole, MessageSquare, UserCog } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { STAFF_ROLES } from '@/config/access-control'
 import { useAuthStore } from '@/stores/auth-store'
 import { Separator } from '@/components/ui/separator'
 // import { LanguageSwitcher } from '@/components/language-switcher'
@@ -34,6 +35,15 @@ export function Settings() {
   const role = useAuthStore((state) => state.auth.user?.role)
   const sidebarNavItems = [
     ...accountNavItems,
+    ...(STAFF_ROLES.some((staffRole) => staffRole === role)
+      ? [
+          {
+            title: t('aiConnector.title'),
+            href: '/settings/ai',
+            icon: <MessageSquare size={18} />,
+          },
+        ]
+      : []),
     ...(role === 'TENANT_ADMIN'
       ? [
           {

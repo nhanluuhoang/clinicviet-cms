@@ -34,12 +34,18 @@ import { OperationalStatistics } from '../operational-statistics'
 import { DailyRevenueChart } from './daily-revenue-chart'
 import { SummaryCards } from './summary-cards'
 
-export function StatisticsPage({ period }: { period: 'day' | 'month' }) {
+export function StatisticsPage({
+  period,
+  initialPeriod,
+}: {
+  period: 'day' | 'month'
+  initialPeriod?: string
+}) {
   const { t } = useTranslation()
 
   const isMonthly = period === 'month'
   const [selectedPeriod, setSelectedPeriod] = useState(
-    isMonthly ? getCurrentMonth : getToday
+    initialPeriod ?? (isMonthly ? getCurrentMonth : getToday)
   )
   const { data, isLoading, isError } = useQuery<
     QueueDashboard | DashboardStatistics
