@@ -6,6 +6,7 @@ import { axios } from '@/lib/axios'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { ContentSection } from '../components/content-section'
+import { QuestionExamples } from './question-examples'
 
 type Provider = 'chatgpt' | 'claude'
 type Connection = { provider: Provider; available: boolean; connected: boolean }
@@ -124,16 +125,7 @@ function ConnectionsPanel() {
           )}
         </section>
       ))}
-      <section className='space-y-2 text-sm'>
-        <h4 className='font-medium'>{t('aiConnector.examples')}</h4>
-        <ul className='list-inside list-disc space-y-1'>
-          <li>{t('aiConnector.queueQuestion')}</li>
-          <li>{t('aiConnector.remindersQuestion')}</li>
-          <li>{t('aiConnector.stockQuestion')}</li>
-          <li>{t('aiConnector.invoiceQuestion')}</li>
-          <li>{t('aiConnector.draftQuestion')}</li>
-        </ul>
-      </section>
+      <QuestionExamples />
     </div>
   )
 }
