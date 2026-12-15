@@ -10,8 +10,18 @@ const groups = {
     'get_reminder_summary',
     'list_reminders',
     'prepare_reminder_message',
+    'prepare_create_queue_entry',
+    'create_queue_entry',
   ],
-  patients: ['list_patients', 'get_patient', 'get_patient_history'],
+  patients: [
+    'list_patients',
+    'get_patient',
+    'get_patient_history',
+    'prepare_create_patient',
+    'create_patient',
+    'prepare_create_medical_history',
+    'create_medical_history',
+  ],
   billingReports: [
     'list_invoices',
     'get_invoice_summary',
@@ -28,6 +38,22 @@ const groups = {
     'list_medicine_instructions',
     'list_prescription_templates',
     'list_master_data',
+    'prepare_create_medicine',
+    'create_medicine',
+    'prepare_create_goods_receipt',
+    'create_goods_receipt',
+    'prepare_create_goods_issue',
+    'create_goods_issue',
+    'prepare_create_stocktake',
+    'create_stocktake',
+    'prepare_create_diagnosis',
+    'create_diagnosis',
+    'prepare_create_medicine_instruction',
+    'create_medicine_instruction',
+    'prepare_create_prescription_template',
+    'create_prescription_template',
+    'prepare_create_master_data',
+    'create_master_data',
   ],
   clinicWebsite: [
     'get_clinic_days_off',
@@ -36,8 +62,20 @@ const groups = {
     'get_website_config',
     'list_website_posts',
     'get_website_post',
+    'prepare_create_staff',
+    'create_staff',
+    'prepare_create_referral',
+    'create_referral',
+    'prepare_create_website_post',
+    'create_website_post',
   ],
-  helpNavigation: ['get_cms_help', 'open_cms_list', 'list_support_requests'],
+  helpNavigation: [
+    'get_cms_help',
+    'open_cms_list',
+    'list_support_requests',
+    'prepare_create_support_request',
+    'create_support_request',
+  ],
 } as const
 
 type Tool = (typeof groups)[keyof typeof groups][number]
@@ -86,7 +124,11 @@ export function QuestionExamples() {
             </summary>
             <ul className='space-y-3 px-4 pb-4'>
               {tools.map((tool) => {
-                const requirement = requirements[tool]
+                const requirement =
+                  tool.startsWith('prepare_create_') ||
+                  tool.startsWith('create_')
+                    ? 'writeConsent'
+                    : requirements[tool]
                 return (
                   <li
                     key={tool}

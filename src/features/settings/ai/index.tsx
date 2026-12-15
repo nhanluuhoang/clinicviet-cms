@@ -4,6 +4,7 @@ import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { axios } from '@/lib/axios'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { ContentSection } from '../components/content-section'
 import { QuestionExamples } from './question-examples'
@@ -11,7 +12,11 @@ import { QuestionExamples } from './question-examples'
 type Provider = 'chatgpt' | 'claude'
 type Connection = { provider: Provider; available: boolean; connected: boolean }
 type Connections = { url: string | null; connections: Connection[] }
-type Consent = { provider: Provider; clinicName: string }
+type Consent = {
+  provider: Provider
+  clinicName: string
+  writeAllowed?: boolean
+}
 
 const providerNames = { chatgpt: 'ChatGPT', claude: 'Claude' }
 const connectionsKey = ['ai-assistant', 'connections'] as const
@@ -132,6 +137,8 @@ function ConnectionsPanel() {
 
 function ConsentPanel({ requestId }: { requestId: string }) {
   const { t } = useTranslation()
+  const [clinicalData, setClinicalData] = useState(false)
+  const [writeData, setWriteData] = useState(false)
   const details = useQuery({
     queryKey: ['ai-assistant', 'consent', requestId],
     queryFn: ({ signal }) =>
@@ -146,6 +153,8 @@ function ConsentPanel({ requestId }: { requestId: string }) {
       axios.post<never, { redirectUrl: string }>('/ai-assistant/consent', {
         requestId,
         approve,
+        clinicalData: approve && clinicalData,
+        writeData: approve && writeData,
       }),
     onSuccess: ({ redirectUrl }) => window.location.assign(redirectUrl),
   })
@@ -174,8 +183,41 @@ function ConsentPanel({ requestId }: { requestId: string }) {
         <li>{t('aiConnector.queuePermission')}</li>
         <li>{t('aiConnector.helpPermission')}</li>
         <li>{t('aiConnector.reportingPermission')}</li>
-        <li>{t('aiConnector.draftPermission')}</li>
       </ul>
+      <label className='flex items-start gap-3 rounded-md border p-3 text-sm'>
+        <Checkbox
+          checked={clinicalData}
+          onCheckedChange={(checked) => setClinicalData(checked === true)}
+          disabled={consent.isPending || consent.isSuccess}
+          className='mt-0.5'
+        />
+        <span>
+          <span className='block font-medium'>
+            {t('aiConnector.clinicalPermission')}
+          </span>
+          <span className='text-muted-foreground'>
+            {t('aiConnector.clinicalPermissionDescription')}
+          </span>
+        </span>
+      </label>
+      {details.data.writeAllowed && (
+        <label className='flex items-start gap-3 rounded-md border p-3 text-sm'>
+          <Checkbox
+            checked={writeData}
+            onCheckedChange={(checked) => setWriteData(checked === true)}
+            disabled={consent.isPending || consent.isSuccess}
+            className='mt-0.5'
+          />
+          <span>
+            <span className='block font-medium'>
+              {t('aiConnector.writePermission')}
+            </span>
+            <span className='text-muted-foreground'>
+              {t('aiConnector.writePermissionDescription')}
+            </span>
+          </span>
+        </label>
+      )}
       <div className='flex flex-wrap gap-2'>
         <Button
           onClick={() => consent.mutate(true)}
