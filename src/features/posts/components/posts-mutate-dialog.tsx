@@ -45,6 +45,7 @@ type Props = {
   open: boolean
   onOpenChange: (open: boolean) => void
   currentRow?: Post
+  draft?: Pick<FormValues, 'title' | 'category' | 'excerpt' | 'content'>
 }
 const schema = z.object({
   title: z
@@ -81,7 +82,12 @@ const authenticatedImageUrl = (url: string | null | undefined) => {
   return fileName ? `${API_URL}/images/${encodeURIComponent(fileName)}` : url
 }
 
-export function PostsMutateDialog({ open, onOpenChange, currentRow }: Props) {
+export function PostsMutateDialog({
+  open,
+  onOpenChange,
+  currentRow,
+  draft,
+}: Props) {
   const { t } = useTranslation()
 
   const queryClient = useQueryClient()
@@ -103,10 +109,10 @@ export function PostsMutateDialog({ open, onOpenChange, currentRow }: Props) {
             readTime: currentRow.readTime,
             isPublished: currentRow.isPublished,
           }
-        : defaults
+        : { ...defaults, ...draft }
     )
     setThumbnailPreview(authenticatedImageUrl(currentRow?.thumbnailUrl))
-  }, [currentRow, form, open])
+  }, [currentRow, form, open, draft])
 
   const uploadThumbnail = async (file: File | undefined) => {
     if (!file) return

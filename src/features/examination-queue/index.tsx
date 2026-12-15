@@ -28,10 +28,10 @@ import { activeQueueStatuses, processedQueueStatuses } from './data/data'
 type QueueTab = 'active' | 'processed'
 const PAGE_SIZE = 20
 
-export function ExaminationQueue() {
+export function ExaminationQueue({ initialDate }: { initialDate?: string }) {
   const { t } = useTranslation()
 
-  const [queueDate, setQueueDate] = useState(today)
+  const [queueDate, setQueueDate] = useState(initialDate ?? today)
   const [createOpen, setCreateOpen] = useState(false)
   const [tab, setTab] = useState<QueueTab>('active')
   const [page, setPage] = useState(1)
