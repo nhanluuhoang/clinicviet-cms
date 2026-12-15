@@ -4,7 +4,6 @@ import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { axios } from '@/lib/axios'
 import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { ContentSection } from '../components/content-section'
 import { QuestionExamples } from './question-examples'
@@ -15,7 +14,6 @@ type Connections = { url: string | null; connections: Connection[] }
 type Consent = {
   provider: Provider
   clinicName: string
-  writeAllowed?: boolean
 }
 
 const providerNames = { chatgpt: 'ChatGPT', claude: 'Claude' }
@@ -130,6 +128,15 @@ function ConnectionsPanel() {
           )}
         </section>
       ))}
+      <section className='space-y-2 text-sm'>
+        <h4 className='font-medium'>{t('aiConnector.guide.title')}</h4>
+        <ol className='list-decimal space-y-2 ps-5'>
+          {(['connect', 'ask', 'verify', 'disconnect'] as const).map((step) => (
+            <li key={step}>{t(`aiConnector.guide.${step}`)}</li>
+          ))}
+        </ol>
+        <p className='text-muted-foreground'>{t('aiConnector.guide.note')}</p>
+      </section>
       <QuestionExamples />
     </div>
   )
@@ -137,8 +144,6 @@ function ConnectionsPanel() {
 
 function ConsentPanel({ requestId }: { requestId: string }) {
   const { t } = useTranslation()
-  const [clinicalData, setClinicalData] = useState(false)
-  const [writeData, setWriteData] = useState(false)
   const details = useQuery({
     queryKey: ['ai-assistant', 'consent', requestId],
     queryFn: ({ signal }) =>
@@ -153,8 +158,6 @@ function ConsentPanel({ requestId }: { requestId: string }) {
       axios.post<never, { redirectUrl: string }>('/ai-assistant/consent', {
         requestId,
         approve,
-        clinicalData: approve && clinicalData,
-        writeData: approve && writeData,
       }),
     onSuccess: ({ redirectUrl }) => window.location.assign(redirectUrl),
   })
@@ -179,45 +182,7 @@ function ConsentPanel({ requestId }: { requestId: string }) {
           clinic: details.data.clinicName,
         })}
       </h4>
-      <ul className='list-disc space-y-1 ps-5 text-sm'>
-        <li>{t('aiConnector.queuePermission')}</li>
-        <li>{t('aiConnector.helpPermission')}</li>
-        <li>{t('aiConnector.reportingPermission')}</li>
-      </ul>
-      <label className='flex items-start gap-3 rounded-md border p-3 text-sm'>
-        <Checkbox
-          checked={clinicalData}
-          onCheckedChange={(checked) => setClinicalData(checked === true)}
-          disabled={consent.isPending || consent.isSuccess}
-          className='mt-0.5'
-        />
-        <span>
-          <span className='block font-medium'>
-            {t('aiConnector.clinicalPermission')}
-          </span>
-          <span className='text-muted-foreground'>
-            {t('aiConnector.clinicalPermissionDescription')}
-          </span>
-        </span>
-      </label>
-      {details.data.writeAllowed && (
-        <label className='flex items-start gap-3 rounded-md border p-3 text-sm'>
-          <Checkbox
-            checked={writeData}
-            onCheckedChange={(checked) => setWriteData(checked === true)}
-            disabled={consent.isPending || consent.isSuccess}
-            className='mt-0.5'
-          />
-          <span>
-            <span className='block font-medium'>
-              {t('aiConnector.writePermission')}
-            </span>
-            <span className='text-muted-foreground'>
-              {t('aiConnector.writePermissionDescription')}
-            </span>
-          </span>
-        </label>
-      )}
+      <p className='text-sm'>{t('aiConnector.reportingPermission')}</p>
       <div className='flex flex-wrap gap-2'>
         <Button
           onClick={() => consent.mutate(true)}
