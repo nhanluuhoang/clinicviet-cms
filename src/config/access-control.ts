@@ -56,7 +56,6 @@ const routeRoles: Array<{
     plans: TENANT_APPEARANCE_PLANS,
   },
   { path: '/settings/ai', roles: STAFF_ROLES },
-  { path: '/settings/ai-draft', roles: STAFF_ROLES },
   { path: '/settings/tenant', roles: TENANT_ADMIN_ROLES },
   { path: '/master-data', roles: CLINICAL_ADMIN_ROLES },
   { path: '/diagnoses', roles: CLINICAL_ADMIN_ROLES },
