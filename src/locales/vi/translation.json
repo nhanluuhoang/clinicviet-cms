@@ -1,6 +1,6 @@
 {
   "aiConnector": {
-    "reportingPermission": "Chỉ xem tồn kho, mức tiêu thụ thuốc và số liệu dashboard của phòng khám. Chỉ số hóa đơn phụ thuộc vai trò của bạn.",
+    "reportingPermission": "Chỉ đọc tồn kho, phiếu kho và mức tiêu thụ thuốc. Báo cáo hóa đơn dành cho bác sĩ và quản trị phòng khám.",
     "title": "Kết nối AI",
     "description": "Kết nối ClinicViet với ChatGPT hoặc Claude, rồi đặt câu hỏi ngay trong công cụ AI bạn đang dùng.",
     "consentDescription": "Xem quyền trước khi liên kết tài khoản ClinicViet.",
@@ -18,7 +18,7 @@
     "exampleGroups": {
       "inventory": "Tồn kho",
       "consumption": "Tiêu thụ thuốc",
-      "dashboard": "Dashboard"
+      "dashboard": "Báo cáo hóa đơn"
     },
     "toolExamples": {
       "get_medicine_stock": "Tra tồn kho Paracetamol và cho tôi xem hạn dùng gần nhất.",
@@ -27,8 +27,8 @@
       "list_stocktakes_example": "Xem phiếu kiểm kê mới nhất và các dòng có chênh lệch.",
       "get_inventory_alerts": "Thuốc nào đã hết, dưới ngưỡng tồn tối thiểu hoặc có lô hết hạn trong 30 ngày tới?",
       "get_medicine_consumption": "Dựa trên lượng xuất theo đơn thuốc trong 30 ngày đã kết thúc, thuốc nào có khả năng hết trong 7 ngày tới? Cho tôi xem tồn khả dụng, mức tiêu thụ mỗi ngày và số ngày tồn dự kiến.",
-      "get_dashboard_summary": "Cho tôi số lượt khám hoàn tất, số hóa đơn và tổng tiền hóa đơn của tuần này đến hôm nay.",
-      "compare_dashboard_periods": "So sánh tháng 10/2026 với tháng 10/2025. Hiển thị lượt khám hoàn tất, số hóa đơn và tổng tiền hóa đơn của mỗi tháng nếu tôi có quyền xem."
+      "get_dashboard_summary": "Cho tôi số số hóa đơn và tổng tiền hóa đơn của tuần này đến hôm nay.",
+      "compare_dashboard_periods": "So sánh tháng 10/2026 với tháng 10/2025. Hiển thị số hóa đơn và tổng tiền hóa đơn của mỗi tháng nếu tôi có quyền xem."
     },
     "consentError": "Yêu cầu kết nối đã hết hạn hoặc tài khoản không có quyền. Hãy kết nối lại từ ChatGPT hoặc Claude.",
     "back": "Về Kết nối AI",
