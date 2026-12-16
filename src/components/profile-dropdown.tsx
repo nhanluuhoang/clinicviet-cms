@@ -1,7 +1,14 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { hasAnyRole, STAFF_ROLES } from '@/config/access-control'
-import { BadgeCheck, BookOpen, Building2, Gift, PackageOpen } from 'lucide-react'
+import {
+  BadgeCheck,
+  BookOpen,
+  Building2,
+  Gift,
+  MessageSquare,
+  PackageOpen,
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/stores/auth-store'
 import useDialogState from '@/hooks/use-dialog-state'
@@ -69,6 +76,14 @@ export function ProfileDropdown() {
                 <Link to='/settings/tenant'>
                   <Building2 />
                   {t('messages.clinicInformation')}
+                </Link>
+              </DropdownMenuItem>
+            )}
+            {STAFF_ROLES.some((role) => role === user?.role) && (
+              <DropdownMenuItem asChild>
+                <Link to='/settings/ai'>
+                  <MessageSquare aria-hidden='true' />
+                  {t('aiConnector.title')}
                 </Link>
               </DropdownMenuItem>
             )}
