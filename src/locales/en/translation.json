@@ -1,6 +1,6 @@
 {
   "aiConnector": {
-    "reportingPermission": "Read clinic inventory, medicine consumption, and dashboard metrics. Invoice metrics depend on your role.",
+    "reportingPermission": "Read inventory, stock documents, and medicine consumption. Invoice reports are available to doctors and clinic administrators.",
     "title": "AI connections",
     "description": "Connect ClinicViet to ChatGPT or Claude, then ask questions in the AI tool you already use.",
     "consentDescription": "Review permissions before linking your ClinicViet account.",
@@ -18,7 +18,7 @@
     "exampleGroups": {
       "inventory": "Inventory",
       "consumption": "Medicine consumption",
-      "dashboard": "Dashboard"
+      "dashboard": "Invoice reports"
     },
     "toolExamples": {
       "get_medicine_stock": "How much Paracetamol is in stock, and what is the nearest expiry date?",
@@ -27,8 +27,8 @@
       "list_stocktakes_example": "Show the latest stocktake and any lines with a variance.",
       "get_inventory_alerts": "Which medicines are out of stock, below their minimum, or have batches expiring in the next 30 days?",
       "get_medicine_consumption": "Based on prescription-linked issues over the last 30 complete days, which medicines could run out within 7 days? Show usable stock, daily consumption, and estimated days remaining.",
-      "get_dashboard_summary": "Show completed visits, invoice count, and total invoice value for this week to date.",
-      "compare_dashboard_periods": "Compare October 2026 with October 2025. Show completed visits, invoice count, and total invoice value for each month where I have access."
+      "get_dashboard_summary": "Show invoice count, and total invoice value for this week to date.",
+      "compare_dashboard_periods": "Compare October 2026 with October 2025. Show invoice count, and total invoice value for each month where I have access."
     },
     "consentError": "The request expired or your account lacks access. Start the connection again in ChatGPT or Claude.",
     "back": "Back to AI connections",
