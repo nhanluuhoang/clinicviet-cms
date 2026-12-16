@@ -7,6 +7,7 @@ import {
   ChevronsUpDown,
   Gift,
   LogOut,
+  MessageSquare,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import useDialogState from '@/hooks/use-dialog-state'
@@ -106,6 +107,14 @@ export function NavUser({ user }: NavUserProps) {
                     <Link to='/settings/tenant'>
                       <Building2 />
                       {t('messages.clinicInformation')}
+                    </Link>
+                  </DropdownMenuItem>
+                )}
+                {STAFF_ROLES.some((role) => role === user?.role) && (
+                  <DropdownMenuItem asChild>
+                    <Link to='/settings/ai'>
+                      <MessageSquare aria-hidden='true' />
+                      {t('aiConnector.title')}
                     </Link>
                   </DropdownMenuItem>
                 )}
