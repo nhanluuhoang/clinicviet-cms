@@ -8,7 +8,7 @@
 
 ## Architecture
 
-- `/settings/ai` shows MCP connection status, read-only consent, setup instructions and five copyable stock, consumption and dashboard examples for clinic staff. The AI conversation takes place in the connected AI client. The CMS uses its authenticated session to authorize and revoke connections.
+- `/settings/ai` shows MCP connection status, read-only consent, setup instructions and copyable stock, consumption and dashboard examples for clinic staff. The AI conversation takes place in the connected AI client. The CMS uses its authenticated session to authorize and revoke connections.
 
 - Super-admin `/system/clinic-statistics` uses server pagination/search/sorting via `/statistics/clinics/monthly`, with URL-backed month/page/pageSize/filter/sort; month defaults to UTC+7. API total counts matching clinics; totalExaminations supplies the summary across all matching clinics, independent of the current page. The four metrics retain zero values: completed visits by completedAt and invoice revenue/medicine sales/saved medicine cost by issuedAt.
 
