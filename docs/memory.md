@@ -53,7 +53,7 @@
 
 - Resource lists preserve the API default createdAt descending order when URL sort is absent; do not override it with initialSorting by name, expiry date or document date. Explicit user sorting and internal workflow/calculation ordering remain separate.
 
-- Node.js is pinned to 26.12.1 in `.nvmrc` and staging/production CI.
+- Node.js is pinned to 26.15.0 in `.nvmrc` and staging/production CI.
 
 - Price and quantity fields use shared `NumberInput` (`src/components/number-input.tsx`) for immediate locale grouping. `onValueChange` emits an unformatted numeric string; callers retain their existing number/empty conversion. Preserve native min/max/step validation and forward refs for React Hook Form.
 
