@@ -22,10 +22,13 @@
     },
     "toolExamples": {
       "get_medicine_stock": "Tra tồn kho Paracetamol và cho tôi xem hạn dùng gần nhất.",
+      "list_inventory_documents": "Cho tôi xem phiếu nhập kho mới nhất, gồm nhà cung cấp, thuốc, số lượng và tổng giá trị.",
+      "list_stock_issues_example": "Liệt kê 5 phiếu xuất kho gần nhất.",
+      "list_stocktakes_example": "Xem phiếu kiểm kê mới nhất và các dòng có chênh lệch.",
       "get_inventory_alerts": "Thuốc nào đã hết, dưới ngưỡng tồn tối thiểu hoặc có lô hết hạn trong 30 ngày tới?",
       "get_medicine_consumption": "Dựa trên lượng xuất theo đơn thuốc trong 30 ngày đã kết thúc, thuốc nào có khả năng hết trong 7 ngày tới? Cho tôi xem tồn khả dụng, mức tiêu thụ mỗi ngày và số ngày tồn dự kiến.",
       "get_dashboard_summary": "Cho tôi số lượt khám hoàn tất, số hóa đơn và tổng tiền hóa đơn của tuần này đến hôm nay.",
-      "compare_dashboard_periods": "So sánh tuần này đến hôm nay với cùng số ngày của tuần trước. Hiển thị khoảng ngày và số liệu của mỗi kỳ."
+      "compare_dashboard_periods": "So sánh tháng 10/2026 với tháng 10/2025. Hiển thị lượt khám hoàn tất, số hóa đơn và tổng tiền hóa đơn của mỗi tháng nếu tôi có quyền xem."
     },
     "consentError": "Yêu cầu kết nối đã hết hạn hoặc tài khoản không có quyền. Hãy kết nối lại từ ChatGPT hoặc Claude.",
     "back": "Về Kết nối AI",

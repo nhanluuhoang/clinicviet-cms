@@ -3,7 +3,13 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 
 const groups = {
-  inventory: ['get_medicine_stock', 'get_inventory_alerts'],
+  inventory: [
+    'get_medicine_stock',
+    'get_inventory_alerts',
+    'list_inventory_documents',
+    'list_stock_issues_example',
+    'list_stocktakes_example',
+  ],
   consumption: ['get_medicine_consumption'],
   dashboard: ['get_dashboard_summary', 'compare_dashboard_periods'],
 } as const

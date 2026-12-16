@@ -22,10 +22,13 @@
     },
     "toolExamples": {
       "get_medicine_stock": "How much Paracetamol is in stock, and what is the nearest expiry date?",
+      "list_inventory_documents": "Show the latest stock receipt, including the supplier, medicines, quantities, and total value.",
+      "list_stock_issues_example": "List the five most recent stock issues.",
+      "list_stocktakes_example": "Show the latest stocktake and any lines with a variance.",
       "get_inventory_alerts": "Which medicines are out of stock, below their minimum, or have batches expiring in the next 30 days?",
       "get_medicine_consumption": "Based on prescription-linked issues over the last 30 complete days, which medicines could run out within 7 days? Show usable stock, daily consumption, and estimated days remaining.",
       "get_dashboard_summary": "Show completed visits, invoice count, and total invoice value for this week to date.",
-      "compare_dashboard_periods": "Compare this week to date against the same number of days last week. Show the date range and metrics for each period."
+      "compare_dashboard_periods": "Compare October 2026 with October 2025. Show completed visits, invoice count, and total invoice value for each month where I have access."
     },
     "consentError": "The request expired or your account lacks access. Start the connection again in ChatGPT or Claude.",
     "back": "Back to AI connections",
